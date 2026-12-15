@@ -19,10 +19,10 @@ module.exports = [
     fieldPhotos: [roverField, slewBearing],
     title: "Hydraulic arm simulator",
     lane: "Solar panel rover", when: "2026",
-    short: "I ran the rover’s actual control code in a 3D simulator and caught a deadlock before it reached the machine.",
+    short: "I built a 3D replay tool to compare the rover’s motion with my simulation. Running the real control code in the model caught a deadlock before it reached the machine.",
     summary: "I built a simulator that ran the same control code as our solar panel rover. It caught a deadlock before we loaded that version onto the machine.",
     body: [
-      "I wrote the motion sequence for a knuckleboom arm with six hydraulic functions. My favourite part was watching two arms move together on my laptop. One replayed the rover’s sensor readings. The other showed where my model thought the arm would be.",
+      "I wrote the motion sequence for a knuckleboom arm with six hydraulic functions. I wanted to see where the simulation stopped matching the machine. I built a Three.js interface that replayed the sensor readings and drew the model’s prediction as a second arm. I could check the joint angles, valve commands and clearance at the moment the two arms diverged.",
       "An interpreter ran the same Structured Text files we loaded into the rover’s controller. I fitted the hydraulic model to field logs so it could turn valve commands into joint motion and feed the positions back to the code.",
       "I checked the interpreter against the compiled controller application exported as an FMU. On a scripted cycle, the two followed the same sequence within one or two controller scans.",
       "Shubham and I tried about 46 iterations in simulation and tested a smaller range of movements on the rover. The model tracked gentle movements well. At higher speeds, it lagged behind the real arm."

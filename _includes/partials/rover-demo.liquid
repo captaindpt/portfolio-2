@@ -2,9 +2,15 @@
   <img class="rover-still" src="/assets/img/rover-simulation.webp" width="1600" height="1240" alt="Illustration of a tracked hydraulic arm holding a solar panel above a receiving stand.">
   <div class="rig" hidden>
     <div class="example-controls">
-      <button type="button" aria-pressed="true" data-test="placement">Place panel</button>
+      <button type="button" aria-pressed="true" data-test="compare">Compare runs</button>
+      <button type="button" aria-pressed="false" data-test="placement">Place panel</button>
       <button type="button" aria-pressed="false" data-test="deadlock">Deadlock</button>
       <button type="button" data-view aria-label="Switch to side view">Side view</button>
+    </div>
+    <div class="rig-compare-head">
+      <span>Simulated replay</span>
+      <span class="run-label" data-active-label>60% flow</span>
+      <span class="run-label reference">100% flow</span>
     </div>
     <div class="rig-screen">
       <canvas class="rig-scene" width="1200" height="930" role="img" aria-label="Model of an articulated hydraulic arm lifting a panel, turning and lowering it onto a stand."></canvas>
@@ -23,6 +29,10 @@
         </label>
       </div>
     </div>
+    <div class="trace-deck" aria-label="Synchronized run comparison" role="group">
+      <div class="run-plots"></div>
+      <div class="run-times" aria-hidden="true"><span>0 s</span><span data-end></span></div>
+    </div>
     <div class="rig-transport">
       <button type="button" data-play>Play</button>
       <input type="range" data-seek min="0" step="1" value="0" aria-label="Simulation time">
@@ -35,7 +45,7 @@
       <p>These two lines of Structured Text run every 10 milliseconds of simulated time. The model feeds the joint angles back to the controller before its next check.</p>
     </details>
   </div>
-  <figcaption>This reconstruction uses a fictional arm, synthetic data and an example deadlock. <a href="/assets/arm-simulator.mp4">Watch the 18-second comparison ↗</a></figcaption>
+  <figcaption>This demo uses fictional geometry, example logic and two simulated runs. The original compared field measurements with model predictions. <a href="/assets/arm-simulator.mp4">Watch the 18-second comparison ↗</a></figcaption>
 </figure>
 <script defer src="/js/rover-sim.js"></script>
 <script defer src="/js/rover-art.js"></script>

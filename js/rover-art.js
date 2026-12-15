@@ -169,14 +169,14 @@ function drawRover(ctx,state,side=false,reference=null) {
     ctx.save();
     const pts=[[0,1.32],ref.elbow,ref.wrist,ref.panel];
     const outline=pts.map(p=>[...p,0]);
-    path(outline,null,'rgba(47,92,173,.12)',24);
+    path(outline,null,'rgba(219,92,24,.18)',24);
     ctx.setLineDash([6,5]);
-    path(outline,null,'#4d73ae',2.4);
+    path(outline,null,'#c04b13',2.4);
     ctx.setLineDash([]);
-    for(const [x,y] of pts.slice(1))wheel(x,y,0,.092,'#f5f9fc','#4d73ae',1.8);
+    for(const [x,y] of pts.slice(1))wheel(x,y,0,.092,'#f5f9fc','#c04b13',1.8);
     if(!ref.freed){
       const corner=(x,z)=>[...plus(ref.panel,ref.tilt*r,x),z];
-      path([corner(-.72,-1.1),corner(.72,-1.1),corner(.72,1.1),corner(-.72,1.1)],'rgba(76,133,211,.11)','#668abb',1.6);
+      path([corner(-.72,-1.1),corner(.72,-1.1),corner(.72,1.1),corner(-.72,1.1)],'rgba(227,103,29,.15)','#c04b13',2);
     }
     ctx.restore();
   }

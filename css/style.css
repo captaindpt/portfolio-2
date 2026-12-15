@@ -372,3 +372,39 @@ body.about article:has(.portrait)>p{grid-column:1;margin:0 0 18px}
   .rover-photos{margin:30px 0}
  .field-gallery{margin-bottom:10px}
 }
+
+/* The same clock links the two fictional runs to the arm above. */
+.rig-compare-head,.trace-deck{background:#182431;color:#f3f6f8;font:13px/1.4 var(--sans)}
+.rig-compare-head{display:flex;align-items:center;gap:20px;padding:12px 18px}
+.rig-compare-head>span:first-child{margin-right:auto;font:12px var(--mono);color:#d2dce5}
+.run-label{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.run-label::before{content:"";width:20px;border-top:2px solid #93c5ff}
+.run-label.reference::before{border-top:2px dashed #ff9b60}
+.rig-screen{background:#1d2e41}
+.trace-deck{padding:6px 18px 9px}
+.run-plot{display:grid;grid-template-columns:145px minmax(0,1fr);gap:14px}
+.run-plot{align-items:center;padding:6px 0;border-bottom:1px solid #344253}
+.run-plot>div{display:grid;grid-template-columns:1fr 1fr;gap:2px 5px}
+.run-plot span{grid-column:1/-1}
+.run-plot b,.run-times{font:12px/1.45 var(--mono);color:#99c7ff;font-variant-numeric:tabular-nums}
+.run-plot .reference{color:#ffa268}
+.run-plot svg{width:100%;height:48px;display:block;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.run-plot path,.run-plot line{vector-effect:non-scaling-stroke;fill:none;stroke:#fff;stroke-width:1}
+.run-plot .trace-grid{stroke:#334253}
+.run-plot .trace-run{stroke:#93c5ff;stroke-width:2}
+.run-plot .trace-ref{stroke:#ffa268;stroke-width:1.7;stroke-dasharray:6 4}
+.run-plot circle{fill:#93c5ff}.run-plot circle.reference{fill:#ffa268}
+.run-times{display:flex;justify-content:space-between;color:#a8baca;margin:4px 0 0 159px;font-size:11px}
+@media(max-width:675px){
+ .rig .example-controls{gap:clamp(7px,2.8vw,18px);justify-content:space-between}
+ .rig .example-controls button,.rig .example-controls [data-view]{font-size:clamp(12px,3.4vw,15px);white-space:nowrap;margin:0}
+ .rig-compare-head{gap:12px;padding:10px 12px;font-size:12px}
+ .rig-compare-head>span:first-child{font-size:11px}
+ .run-label{gap:4px}.run-label::before{width:12px}
+ .trace-deck{padding:2px 12px 5px}
+ .run-plot{grid-template-columns:94px minmax(0,1fr);gap:8px;padding:4px 0;font-size:12px}
+ .run-plot b{font-size:11px}
+ .run-plot svg{height:40px}
+ .run-times{margin-left:102px}
+}
+@media(max-width:380px){.rig-compare-head>span:first-child{display:none}.rig-compare-head{justify-content:space-between}}

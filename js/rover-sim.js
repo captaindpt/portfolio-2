@@ -67,7 +67,10 @@ const RoverSim = (() => {
       const status=blocked>50?'Deadlock':waiting?'Waiting':
         phase===1?(out.AllowLevel?'Level panel':'Turn base'):stages[phase];
       frames.push({...g,time:i*dt,phase,status,stuck:blocked>50,freed:phase>=3,
-                   q:q.slice(),sensors,out});
+                   q:q.slice(),sensors,out,
+                   boomAngle:q[0],boomCommand:commands[0]*100,
+                   // Height of the lower panel edge above the ground plane (metres).
+                   edgeHeight:phase>=3 ? .6 : g.panel[1]-.72*abs(sin(g.tilt*rad))});
       if(blocked>=245 || phase===5)break;
       if(phase===3) {
         if(++hold>=38)phase=4;
