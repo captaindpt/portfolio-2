@@ -1,0 +1,91 @@
+<svg id="boom" viewBox="0 0 610 536" role="img" aria-labelledby="boom-title boom-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="boom-title">Hydraulic knuckleboom arm</title>
+<desc id="boom-desc">A schematic side view of an articulated arm with a telescopic jib and vacuum lifting head.</desc>
+<defs>
+  <pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(35)"><path d="M0 0V4" class="fine"/></pattern>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="fine"/></pattern>
+  <radialGradient id="fade"><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="soft"><rect width="610" height="536" fill="url(#fade)" stroke="none"/></mask>
+  <g id="pin"><circle r="14" class="plate"/><circle r="11.2"/><circle r="7.6" class="shade"/><circle r="4.8" class="plate"/><path class="fine" d="M-18 0H18M0-18V18"/><path d="M-2-9h4M-2 9h4"/></g>
+  <g id="screw"><circle r="3.2" class="plate"/><path class="fine" d="M-1.5 0h3M0 -1.5v3"/></g>
+  <g id="clamp"><rect x="-3.5" y="-4.5" width="7" height="11" rx="1" class="plate"/><path class="fine" d="M-2-2H2M-2 4H2"/></g>
+  <g id="foot"><path class="plate" d="M-5 0h10v13h-10zM-7 3h14v4h-14zM-12 15l7-4h10l7 4v3h-24z"/><path d="M-14 19h28M-9 13h18M0 0v-5"/></g>
+  <g id="flange"><path class="plate" d="M-2-4h4v8h-4zM-3-3h6M-3 3h6M0 4v8"/></g>
+  <g id="barrel">
+    <path class="plate" d="M0-6h11l5-4h106v20H16l-5-4H0Z"/>
+    <path class="shade" d="M16 5h105v5H16z"/>
+    <path d="M16-10v20m4-20v20m84-20v20m4-20v20m10-20v20M22-6h79M28-10v-5h5v5m60 0v-5h5v5M30-15v-2h66v2"/>
+    <path class="fine" d="M25 2h77M25-2h77M113-9v18"/>
+    <circle r="8.5" class="plate"/><circle r="5"/><circle r="2.6"/>
+  </g>
+</defs>
+<rect width="610" height="536" fill="url(#grid)" mask="url(#soft)" opacity=".27" stroke="none"/>
+<g class="guide">
+  <path d="M22 480H588M458 32V508M28 393H585M38 86H507" stroke-dasharray="9 6 1 6"/>
+  <path d="M184 253A307 307 0 0 1 500 89M173 247A320 320 0 0 1 493 75" stroke-dasharray="3 5"/>
+  <path d="M322 392A136 136 0 0 1 426 261M333 392A125 125 0 0 1 430 271"/>
+  {% for i in (0..22) %}<path transform="rotate({{i | times: 3}} 458 393)" d="M322 393h{% assign j = i | modulo: 5 %}{% if j == 0 %}11{% else %}5{% endif %}"/>{% endfor %}
+  <path d="M379 493h159m-139-11v19m118-19v19m-122-4 8-8m110 8 8-8M542 386h34m-34 94h34m-10-102v110m-4-98 8-8m-8 102 8-8"/>
+</g>
+<g transform="translate(458 393)">
+  <path class="plate" d="M-71 86V73h11V61h12L-39-4 2-24l33 17 14 68h12v12h10v13z"/>
+  <path class="shade" d="M9-14l23 11 14 65H12ZM-60 65H60v7H-60zM-68 81H68v5H-68z"/>
+  <path d="M-49 61h98M-60 69H60M-60 73H60M-71 78H71M-40 56h80M-18 55l8-36h21l12 36m5-41 8 40M-30 53l6-42"/>
+  <path class="plate" d="M-62 62V37l26-12h11v37zM-65 43h42v11h-42z"/>
+  <path d="M-53 55v6m10-6v6m10-6v6m-17-18V33m16 10V28"/>
+  {% for i in (-5..5) %}<use href="#flange" x="{{i | times: 11}}" y="73"/>{% endfor %}
+  <use href="#screw" x="-59" y="48"/><use href="#screw" x="-30" y="48"/>
+  <path d="M-14 13q-33-30-42-16t7 22l7 10m33-12q-29-25-39-20t5 18l9 12"/>
+</g>
+<g id="lift" transform="translate(458 393) rotate(-104)">
+  <path class="plate" d="M-13-19L5-29 53-26 208-22 279-24 309-18Q327-14 326 2Q326 19 309 21L283 27 266 52 239 52 225 32 67 29 11 25-15 16Z"/>
+  <path class="shade" d="M21-28L278-23 285-18 52-17ZM56 22l216 1-20 24h-11l-14-19-170 1Z"/>
+  <path d="M22-18L63-13 251-13 279-18M19 16L60 21 214 21 242 26 261 26 286 13M40-26L66-11V18L42 27M46-25L71-11V18L48 27M249-22l-18 9v34l14 16h17l13-16M254-22l-18 11v31l12 13h12"/>
+  <path d="M85-7h127l8 5v7l-8 5H85l-5-5v-7zM88-4h121l5 3v4l-5 4H88l-5-4v-4Z" class="fine"/>
+  <path d="M25 26V34H203l24 5h14M29 29v8H198l25 5h15M39 28v12h155l22 5h20" class="fine"/>
+  <use href="#clamp" x="73" y="35"/><use href="#clamp" x="171" y="35"/><use href="#clamp" x="195" y="35"/>
+  <path class="plate" d="M156-19l19-17h24l20 14-7 11h-44z"/>
+  <use href="#screw" x="26" y="-11"/><use href="#screw" x="27" y="10"/><use href="#screw" x="267" y="9"/><use href="#screw" x="265" y="-9"/>
+  <path d="M0 0H326" class="axis"/>
+</g>
+<g id="jib" transform="translate(383.7 95.1) rotate(137)">
+  <g id="extension" transform="translate(256 0)">
+    <path class="plate" d="M-157-13H-49V13H-157zM-65-10H1l9 5v10L0 10h-65z"/>
+    <path class="shade" d="M-137 8h76v5h-76zM-63 6h52v4h-52z"/>
+    <path d="M-135-8h69M-49-5h36M-59-13v26m5-26v26m33-23v20M-85-13v26"/>
+    <path class="plate" d="M-66-15h9v30h-9zM-28-11h5v22h-5z"/>
+    <use href="#screw" x="-61" y="-8"/><use href="#screw" x="-61" y="8"/>
+    <path d="M-99-18h66l18 10M-99-21h68l16 10" class="fine"/>
+  </g>
+  <path class="plate" d="M-13-17L2-23 38-26 73-22 168-19 178-16V16L52 21 14 22-12 17Q-25 0-13-17Z"/>
+  <path class="shade" d="M19 15L148 10v7L24 22Z"/>
+  <path d="M19-15L42-18 149-13V10M24 13l18-3H142M44-24l-7 9V11l6 9M49-24l-7 9V9l6 11M57-9H138M57-4H138" />
+  <path class="plate" d="M32-21l7-15h19l20 15-8 9H39zM149-21h22v41h-22zM172-18h8v36h-8z"/>
+  <path d="M154-21v41m12-41v41M19 20v7h131l9-7M24 20v10h128l11-11M70 22v7M118 19v10"/>
+  <use href="#screw" x="160" y="-12"/><use href="#screw" x="160" y="12"/>
+  <use href="#clamp" x="82" y="26"/><use href="#clamp" x="117" y="26"/>
+  <path d="M-28 0H290" class="axis"/>
+  <use href="#pin"/>
+</g>
+<g id="hoses"><path/><path/><path/></g>
+<g id="ram1" transform="translate(406 433) rotate(-95)"><path class="rod plate" d="M0-4H215V4H0Z"/><use href="#barrel"/><g class="eye" transform="translate(215 0)"><circle r="9" class="plate"/><circle r="5.5"/><circle r="2.5"/></g></g>
+<g id="ram2" transform="translate(437 146) rotate(179)"><path class="rod plate" d="M0-4H78V4H0Z"/><use href="#barrel" transform="scale(.42 1)"/><g class="eye" transform="translate(78 0)"><circle r="9" class="plate"/><circle r="5.5"/><circle r="2.5"/></g></g>
+<g transform="translate(458 393)">
+  <path class="plate" d="M-33 14L-21-11Q-16-25 1-25Q19-25 24-7L34 28H16L5 18-17 23-28 48-44 49Z"/>
+  <path class="shade" d="M-17 20l-13 28h-12l9-33z"/>
+  <use href="#pin"/><use href="#screw" x="20" y="18"/>
+</g>
+<g id="head" transform="translate(196.5 269.7) rotate(-51)">
+  <path class="plate" d="M-12 0H12L10 59H-10Z"/><path class="shade" d="M-7 12H7L5 48H-5Z"/>
+  <use href="#pin"/>
+  <g transform="translate(0 54)">
+  <path class="plate" d="M-12 0a12 12 0 0 1 24 0L9 19H-9Z"/>
+  <circle r="7"/><circle r="3.8"/>
+  <path class="plate" d="M-13 17h26v6h-26zM-10 23h20v14h-20zM-15 32h30v6h-30zM-56 38H56v8H-56z"/>
+  <path d="M-9 27H9M-24 38l11-13m37 13-11-13M-57 42H57M-3 13V8M6 23v9M-6 23v9"/>
+  <path d="M-44 38V31q0-4 4-4h17c4 0 3-14 12-14M44 38V33q0-7-6-7H24q-3 0-6-9l-7-5"/>
+  {% for i in (-1..1) %}<use href="#foot" x="{{i | times: 44}}" y="46"/>{% endfor %}
+  <path class="plate" d="M-74 66H74v6H-74z"/><path class="fine" d="M-72 69H72M-69 66v6m138-6v6"/>
+  <path class="axis" d="M0-18V87M-18 0H18"/>
+</g></g>
+</svg>

@@ -1,0 +1,42 @@
+<figure class="case-fig rover-test" id="simulator">
+  <img class="rover-still" src="/assets/img/rover-simulation.webp" width="1600" height="1240" alt="Illustration of a tracked hydraulic arm holding a solar panel above a receiving stand.">
+  <div class="rig" hidden>
+    <div class="example-controls">
+      <button type="button" aria-pressed="true" data-test="placement">Place panel</button>
+      <button type="button" aria-pressed="false" data-test="deadlock">Deadlock</button>
+      <button type="button" data-view aria-label="Switch to side view">Side view</button>
+    </div>
+    <div class="rig-screen">
+      <canvas class="rig-scene" width="1200" height="930" role="img" aria-label="Model of an articulated hydraulic arm lifting a panel, turning and lowering it onto a stand."></canvas>
+      <div class="rig-values">
+        <div class="rig-state"><span>Sequence</span><strong role="status">Lift</strong></div>
+        <div class="rig-chart">
+          <div class="rig-key"><span>Base turn <b data-turn></b></span><span>Panel tilt <b data-tilt></b></span></div>
+          <svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true">
+            <path class="scope-grid" d="M0 6H200M0 40H200M0 74H200M50 6V74M100 6V74M150 6V74"/>
+            <g class="scope-a"><path/><circle r="3.25"/></g>
+            <g class="scope-b"><path/><circle r="3.25"/></g>
+          </svg>
+        </div>
+        <label class="rig-flow">Hydraulic flow <output>100%</output>
+          <input type="range" min="40" max="100" step="10" value="100" aria-label="Hydraulic flow as a percentage of demo capacity">
+        </label>
+      </div>
+    </div>
+    <div class="rig-transport">
+      <button type="button" data-play>Play</button>
+      <input type="range" data-seek min="0" step="1" value="0" aria-label="Simulation time">
+      <span data-time></span>
+    </div>
+    <p class="rig-note"></p>
+    <details class="rig-logic">
+      <summary>View demo logic</summary>
+      <pre><code></code></pre>
+      <p>These two lines of Structured Text run every 10 milliseconds of simulated time. The model feeds the joint angles back to the controller before its next check.</p>
+    </details>
+  </div>
+  <figcaption>This reconstruction uses a fictional arm, synthetic data and an example deadlock. <a href="/assets/arm-simulator.mp4">Watch the 18-second comparison ↗</a></figcaption>
+</figure>
+<script defer src="/js/rover-sim.js"></script>
+<script defer src="/js/rover-art.js"></script>
+<script defer src="/js/rover-player.js"></script>

@@ -1,6 +1,9 @@
 module.exports = function(eleventyConfig) {
   // Ignore POSTS-INSTRUCTIONS.md from build
   eleventyConfig.ignores.add("posts/POSTS-INSTRUCTIONS.md");
+  // Internal notes and scratch files: never publish them as pages
+  ["CLAUDE.md", "LOGBOOK.md", "README.md", "RECOVERY.md", "webpage.html", "ascii-animation-player/**", "node_modules/**"]
+    .forEach(function (g) { eleventyConfig.ignores.add(g); });
   
   // Copy static assets
   eleventyConfig.addPassthroughCopy("css");

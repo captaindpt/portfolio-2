@@ -1,36 +1,30 @@
 <!DOCTYPE html>
-<html lang="{{ site.language | default: 'en' }}">
-<head>
-    {% include "partials/head.liquid" %}
-</head>
-<body>
-    <div class="page">
-        <header class="site-head" id="top">
-            <a href="/" class="wordmark">
-                <img src="/assets/logo.png" alt="" class="site-logo">
-                <span><span class="tilde">::&nbsp;~/</span>mani-rash-ahmadi</span>
-            </a>
-            <nav class="site-nav">
-                {% for item in site.navigation %}
-                    <a href="{{ item.url }}"{% if page.url == item.url %} class="active"{% endif %}>{{ item.title | downcase }}</a>
-                {% endfor %}
-                <a href="/assets/Mani-Rash-Ahmadi-Resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-link">resume ↗</a>
-                <button class="theme-toggle" aria-label="Toggle dark mode">◐</button>
-            </nav>
-        </header>
-
-        <main>
-            <article id="content-area">
-                {% if page.url contains "/posts/" and page.url != "/posts/" %}
-                <p class="post-date"><span class="idx">::</span> {{ page.date | date: "%B %-d, %Y" | downcase }}</p>
-                {% endif %}
-                {{ content }}
-            </article>
-        </main>
-
-        {% include "partials/footer.liquid" %}
-    </div>
-
-    <script src="/js/main.js"></script>
-</body>
-</html>
+<html lang="en">
+<head>{% include "partials/head.liquid" %}</head>
+<body class="{{ bodyClass }}">
+<a class="skip" href="#content-area">Skip to content</a>
+{% if bodyClass == "home" %}<canvas id="growth" aria-hidden="true"></canvas>{% endif %}
+<div class="page">
+  <header class="site-head" id="top">
+    <a href="/" class="wordmark" aria-label="Mani Rashahmadi, home">
+      {% include "partials/mark-line.liquid", cls: "mark" %}
+      {% unless bodyClass == "home" %}<span>Mani Rashahmadi</span>{% endunless %}
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {% for item in site.navigation %}<a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+      <a class="resume" href="/assets/Mani-Rash-Ahmadi-Resume.pdf" target="_blank" rel="noopener">Resume<span class="external"> ↗</span></a>
+      <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+    </nav>
+  </header>
+  <main><article id="content-area">
+    {% if page.url contains "/posts/" and page.url != "/posts/" %}<p class="label">{{ page.date | date: "%B %-d, %Y" }}</p>{% endif %}
+    {{ content }}
+  </article></main>
+  {% include "partials/footer.liquid" %}
+</div>
+<script src="/js/main.js"></script>
+{% if bodyClass == "home" %}
+<script src="/js/slew.js"></script>
+<script src="/js/growth.js"></script>
+{% endif %}
+</body></html>

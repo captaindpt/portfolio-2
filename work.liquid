@@ -1,0 +1,132 @@
+---
+layout: layout.liquid
+bodyClass: case
+pagination:
+  data: spotlight
+  size: 1
+  alias: s
+permalink: "/work/{{ s.slug }}/"
+eleventyComputed:
+  title: "{{ s.title }}"
+  description: "{{ s.summary }}"
+---
+<p class="crumb"><a href="/#work">← all work</a></p>
+
+<header class="case-head">
+  <p class="label">{{ s.lane }} · {{ s.when }}</p>
+  <h1>{{ s.title }}</h1>
+  <p class="subline">{{ s.summary }}</p>
+</header>
+
+{% if s.slug == "rover-arm" %}
+{% include "partials/rover-demo.liquid" %}
+{% elsif s.slug == "docket" %}
+<figure class="case-fig">
+  <a href="/assets/img/docket-review.webp" class="enlarge" aria-label="Enlarge the Docket invoice review screen">
+    <img src="/assets/img/docket-review.webp" width="1600" height="950" alt="Docket’s practice inbox with a fictional invoice open and the routing decision waiting for a person.">
+  </a>
+  <figcaption>Docket in offline practice mode. I used a fictional invoice with manually entered fields. No model ran in this example.</figcaption>
+</figure>
+{% elsif s.slug == "docs" %}
+<figure class="case-fig demo-app" data-examples>
+  <div class="example-controls" role="group" aria-label="Flocumentation views" hidden>
+    <button type="button" aria-controls="pin-conflict" aria-pressed="true">Pin conflict</button>
+    <button type="button" aria-controls="pinout" aria-pressed="false">Pinout sheet</button>
+  </div>
+  <a id="pin-conflict" class="enlarge" href="/assets/img/flocumentation-check.webp" aria-label="Enlarge the full conflict review screen">
+    <img src="/assets/img/flocumentation-check.webp" width="1680" height="1080" alt="A source comparison for pin C1P04 shows ENABLE SWITCH, DEADMAN PEDAL and SEAT SWITCH in the desktop app.">
+  </a>
+  <a id="pinout" class="enlarge" href="/assets/img/flocumentation-preview.webp" aria-label="Enlarge the full pinout screen">
+    <img src="/assets/img/flocumentation-preview.webp" width="1680" height="1080" alt="The pinout workbook for the demo rig with disputed and proposed labels marked in the sheet.">
+  </a>
+  <figcaption>Flocumentation running with built-in fictional data. Select the image to see the full app.</figcaption>
+</figure>
+{% elsif s.slug == "reader" %}
+<figure class="case-fig trace-demo" data-examples>
+  <div class="example-controls" role="group" aria-label="Example signals" hidden>
+    {% for t in s.traces %}<button type="button" aria-controls="trace-{{t.name}}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{t.name}}</button>{% endfor %}
+  </div>
+  {% for t in s.traces %}
+  <div class="trace" id="trace-{{t.name}}">
+    <div class="trace-source"><span>Source page</span>{{t.source}}<code>{{t.name}}</code></div>
+    <div class="trace-pages"><span>Used on</span>{% for name in t.pages %}<div>{{name}}</div>{% endfor %}</div>
+  </div>
+  {% endfor %}
+  <figcaption>Recorded lookups from three fictional test projects. Choose a signal to see its path.</figcaption>
+</figure>
+{% endif %}
+<section class="case-sec">
+  {% if s.slug == 'rover-arm' %}<h3>From the simulator to the rover</h3>{% endif %}
+  {% for paragraph in s.body %}<p>{{paragraph}}</p>{% endfor %}
+</section>
+{% if s.slug == "rover-arm" %}
+<section class="rover-photos" aria-labelledby="field-heading">
+  <h3 id="field-heading">On the machine</h3>
+  <div class="field-gallery">
+    {% for shot in s.fieldPhotos %}
+      <figure class="case-fig">
+        <a class="enlarge" href="{{ shot.src | escape }}" aria-label="Enlarge photo of {{ shot.subject | escape }}">
+          <img src="{{ shot.src | escape }}" width="{{shot.width}}" height="{{shot.height}}" alt="{{ shot.alt | escape }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>{% if forloop.first %}The rover with its arm raised during testing.{% else %}I calibrated the arm and helped replace this slew bearing. It lets the boom turn on the rover.{% endif %}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  <small>Both photos were edited with AI for privacy. Some mechanical details differ from the originals.</small>
+</section>
+<figure class="case-fig cylinder-test" id="cylinder-test">
+  <h3>A test from the simulation toolkit</h3>
+  <p>In this separate test, a valve opens for 2.5 seconds. The simulated cylinder moves at about 106 mm/s, then holds at 264 mm.</p>
+  <a class="enlarge" href="/assets/img/cylinder-step.png" aria-label="Enlarge the cylinder test plot">
+    <img src="/assets/img/cylinder-step.png" width="1040" height="728" loading="lazy" alt="The input rises to 0.6 at half a second, then drops at three seconds. Cylinder speed settles and returns to zero while position holds.">
+  </a>
+  <figcaption>Output from the toolkit’s built-in test using a fictional cylinder and synthetic inputs. <a href="/assets/cylinder-step.csv" download>Download normalized samples (CSV) ↓</a></figcaption>
+</figure>
+{% endif %}
+{%- if s.image and s.slug != "rover-arm" -%}
+<figure class="case-fig">
+  <a href="{{ s.image.src }}" class="enlarge" aria-label="Enlarge image for {{ s.title }}">
+    <img src="{{ s.image.src }}" {% if s.image.width %}width="{{s.image.width}}" height="{{s.image.height}}" {% endif %}alt="{{ s.image.alt }}" loading="lazy">
+  </a>
+  <figcaption>{{ s.image.cap }}</figcaption>
+</figure>
+{%- endif -%}
+
+{% if s.local %}
+<section class="case-sec"><p>{{s.local.text}}</p></section>
+<figure class="case-fig">
+  <a href="{{s.local.src}}" class="enlarge" aria-label="Enlarge the Kitchener area view">
+    <img src="{{s.local.src}}" width="{{s.local.width}}" height="{{s.local.height}}" alt="{{s.local.alt}}" loading="lazy">
+  </a>
+  <figcaption>{{s.local.cap}}</figcaption>
+</figure>
+<p class="map-credit">Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Sources include Environment and Climate Change Canada’s NPRI, the US EPA and Mexico’s INEGI. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a> and the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>.</p>
+{% endif %}
+{% if s.slug == "docket" %}
+<figure class="case-fig replay">
+  <h3>Before launch</h3>
+  <p>I replayed 104 freight bills in a test mailbox and checked each recommendation against the original filing.</p>
+  <div class="bill-grid" aria-hidden="true">{% for bill in (1..104) %}<i{% if bill > 87 %} class="review"{% endif %}></i>{% endfor %}</div>
+  <figcaption><span>87 passed both checks and matched the approver</span><span>17 needed review</span></figcaption>
+</figure>
+<section class="case-sec production">
+  <h3>First 14 working days</h3>
+  <p>Docket read 3,104 emails and identified 2,113 bills. Four of its 1,573 high-confidence recommendations were wrong. Docket recorded DocuWare IDs for 1,915 of the bills.</p>
+  <a href="/assets/img/docket_synthetic_invoice-1.png" class="enlarge sample-bill" aria-label="View a fictional sample invoice">View a sample invoice with fictional data ↗</a>
+</section>
+{% endif %}
+{% if s.finding %}<section class="case-sec finding">
+  <h3>{% if s.slug == 'docket' %}What the error count missed{% else %}What I checked{% endif %}</h3>
+  <p>{{s.finding}}</p>
+</section>{% endif %}
+
+{%- if s.links.size > 0 -%}
+<p class="case-links">{%- for l in s.links -%}<a href="{{ l.href }}" {% unless l.href contains "/work/" %}target="_blank" rel="noopener noreferrer"{% endunless %}>{{ l.label }} ↗</a>{%- endfor -%}</p>
+{%- endif -%}
+
+
+<nav class="case-nav" aria-label="Other case studies">
+  {%- for o in spotlight -%}{%- if o.slug != s.slug -%}
+  <a href="/work/{{ o.slug }}/">{{ o.title }}</a>
+  {%- endif -%}{%- endfor -%}
+</nav>
