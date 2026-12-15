@@ -71,7 +71,16 @@ body:not(.home) h2{font-size:32px;margin:36px 0 16px}
 .social a{color:var(--body)}
 .social a:hover{color:var(--accent)}
 .machine{position:relative;justify-self:end;width:94%;max-width:438px}
+.arm-stage{position:relative}
 .arm-link{display:block}
+.arm-joint{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.arm-joint::after{content:"";position:absolute;inset:8px;border:1.5px solid var(--trace);border-radius:50%;opacity:0}
+@media (hover:hover){
+ .arm-stage:hover .arm-joint::after{opacity:.35}
+ .arm-stage .arm-joint:hover::after{opacity:1}
+}
+.arm-stage .arm-joint:is(.held,:focus-visible)::after{opacity:1;background:color-mix(in srgb,var(--trace) 13%,transparent)}
+.arm-joint.held{cursor:grabbing;z-index:1}
 #slew,#boom{display:block;width:100%;height:auto;opacity:.83}
 #boom{fill:none;stroke:var(--blue);stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}
 #boom .plate{fill:var(--paper)}#boom .shade{fill:var(--face)}#boom .fine,#boom .guide,#boom .axis{stroke-width:.85;stroke:var(--sky)}

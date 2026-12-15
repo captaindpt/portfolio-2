@@ -261,6 +261,21 @@
   let turning=false,elapsed=0,armed=scrollY<12;
   const turnDuration=5.4;
   const ease=t=>.5-.5*cos(Math.PI*Math.min(1,Math.max(0,t)));
+  const handles=[];
+  let shown,manual=null,grip=null,rest=0;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  // Keep the tool above the ground and clear of the pedestal, including
+  // the corners of a tilted panel. The two links retain their actual lengths.
+  function constrain(p){
+    const tilt=clamp(p.tilt,-62,35),a=tilt*rad;
+    const floor=87-(curl+72)*cos(a)-74*Math.abs(sin(a));
+    const y=clamp(p.y,-260,Math.min(landing[1],floor));
+    const left=-360+Math.max(24,74*cos(a)+(sin(a)>0?126:120)*sin(a));
+    const right=-72-74*cos(a)+(sin(a)>0?120:126)*sin(a);
+    const stop=local(pivot,-81*rad,307);
+    const limit=stop[0]-Math.sqrt(Math.max(0,256**2-(y-stop[1])**2));
+    return {x:clamp(p.x,left,Math.min(-170,right,limit)),y,tilt,angle:clamp(p.angle,0,78)};
+  }
   function pose(){
     const t=still.matches?0:Math.min(clock,2*half-clock);
     const [x,y,tilt]=sample(t);
@@ -269,15 +284,32 @@
     const s=turning&&!still.matches?Math.min(elapsed,turnDuration-elapsed):0;
     const clear=ease(s/1.05),turn=ease((s-.23)/2.27);
     const fold=ease((s-.9)/1.8);
-    reach(x+fold*(-225-x),y+clear*Math.min(-8,-138-y),tilt*(1-fold)+fold*5);
-    draw(78*turn,t>7.45);
+    shown={x:x+fold*(-225-x),y:y+clear*Math.min(-8,-138-y),tilt:tilt*(1-fold)+fold*5,angle:78*turn};
+    if(manual){
+      const blend=ease((rest-1.5)/1.1);
+      for(const key of Object.keys(shown))shown[key]=manual[key]+(shown[key]-manual[key])*blend;
+      shown=constrain(shown);
+    }
+    reach(shown.x,shown.y,shown.tilt);
+    draw(shown.angle,t>7.45);
+    // Pin centres on the visible faces, projected with the canvas itself.
+    const pins=[project(...pivot,35),project(...joint,24),project(...tip,12),project(...local(tip,wrist,0,81),13)];
+    handles.forEach((button,i)=>{
+      button.style.left=pins[i][0]/520*100+'%';
+      button.style.top=pins[i][1]/490*100+'%';
+    });
   }
   function tick(now){
     if(!last)last=now;
     if(now-last>=1000/30-1){
       const dt=Math.min(.08,(now-last)/1000);
       last=now;
-      if(turning) {
+      if(manual){
+        // Freeze both animation clocks until the arm eases back to its
+        // original pose. Re-grabbing during the return starts where it is.
+        rest+=dt;
+        if(rest>=2.6)manual=null;
+      } else if(turning) {
         elapsed+=dt;
         if(elapsed>=turnDuration)turning=false;
       } else {
@@ -292,13 +324,13 @@
     if(scrollY<=3)armed=true;
     if(scrollY<12||!armed)return;
     armed=false;
-    if(!visible||paused||still.matches||turning)return;
+    if(!visible||paused||still.matches||turning||manual)return;
     turning=true;
     elapsed=0;
   },{passive:true});
   function sync(){
     cancelAnimationFrame(frame);last=0;
-    if(visible&&!document.hidden&&!paused&&!still.matches) frame=requestAnimationFrame(tick);
+    if(visible&&!document.hidden&&!paused&&!still.matches&&!grip) frame=requestAnimationFrame(tick);
     control.hidden=still.matches;
     pose();
   }
@@ -311,6 +343,91 @@
     [paper,ink,soft,tint,trim]=['--paper','--blue','--sky','--face','--trace'].map(n=>styles.getPropertyValue(n).trim());
     pose();
   }
+  function adjust(index,start,elbow,dx,dy){
+    const target={...start};
+    if(index===0){
+      target.angle+=dx*.55;
+    } else if(index===1){
+      // Follow the cursor along the main boom's arc, carrying the dipper.
+      const a=Math.atan2(Math.min(-1,elbow[1]+dy),elbow[0]+dx);
+      const next=local(pivot,clamp(a,-145*rad,-81*rad),307);
+      target.x+=next[0]-elbow[0];
+      target.y+=next[1]-elbow[1];
+    } else if(index===2){
+      target.x+=dx;
+      target.y+=dy;
+    } else {
+      const pin=local(pivot,start.tilt*rad,0,81);
+      target.tilt=Math.atan2(-pin[0]-dx,Math.max(1,pin[1]+dy))/rad;
+    }
+    manual=constrain(target);
+    rest=0;
+    pose();
+  }
+  function release(event){
+    if(!grip||(event && event.pointerId!==grip.id))return;
+    const {button,id}=grip;
+    grip=null;
+    button.classList.remove('held');
+    if(button.hasPointerCapture(id))button.releasePointerCapture(id);
+    sync();
+  }
+  // Only the pins capture gestures. The surrounding drawing remains a link
+  // and can still be used to scroll the page on touchscreens.
+  const stage=canvas.closest('.arm-stage');
+  ['Turn the base','Move the elbow','Position the wrist','Tilt the gripper'].forEach((name,index)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='arm-joint';
+    button.title=name+' · Drag or use arrow keys · Escape to reset';
+    button.setAttribute('aria-label',button.title);
+    button.addEventListener('pointerdown',event=>{
+      if(grip||!event.isPrimary||event.button!==0)return;
+      button.setPointerCapture(event.pointerId);
+      button.classList.add('held');
+      grip={button,id:event.pointerId,x:event.clientX,y:event.clientY,start:shown,elbow:joint};
+      manual=shown;
+      rest=0;
+      sync();
+    });
+    button.addEventListener('pointermove',event=>{
+      if(!grip||event.pointerId!==grip.id)return;
+      const box=canvas.getBoundingClientRect();
+      if(!box.width||!box.height)return;
+      let dx=(event.clientX-grip.x)*520/box.width;
+      let dy=(event.clientY-grip.y)*490/box.height;
+      if(index!==0){
+        // Undo the current projection so the pin follows the pointer even
+        // when the automatic turn was interrupted halfway through.
+        dx/=cos(yaw);
+        dy=(dy-dx*sin(yaw)*sin(pitch))/cos(pitch);
+      }
+      adjust(index,grip.start,grip.elbow,dx,dy);
+    });
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,release);
+    button.addEventListener('keydown',event=>{
+      if(event.key==='Home'||event.key==='Escape'){
+        event.preventDefault();
+        manual=null;
+        release();
+        pose();
+        return;
+      }
+      if(grip||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;
+      event.preventDefault();
+      const step=event.shiftKey?22:8;
+      const vertical=event.key==='ArrowUp'||event.key==='ArrowDown';
+      const direction=event.key==='ArrowLeft'||event.key==='ArrowDown'?-step:step;
+      if(index===2&&vertical)adjust(index,shown,joint,0,-direction);
+      else adjust(index,shown,joint,direction,0);
+    });
+    button.addEventListener('click',event=>{
+      if(!grip&&event.detail===0)adjust(index,shown,joint,12,0);
+    });
+    handles.push(button);
+    stage.append(button);
+  });
+  addEventListener('blur',()=>release());
   control.addEventListener('click',()=>{
     paused=!paused;
     const title=(paused?'Resume':'Pause')+' arm animation';
@@ -322,6 +439,9 @@
   new ResizeObserver(resize).observe(canvas.parentElement);
   new MutationObserver(resize).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas);
-  document.addEventListener('visibilitychange',sync);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&grip)release();
+    else sync();
+  });
   still.addEventListener('change',sync);
 })();
