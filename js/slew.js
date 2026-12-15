@@ -9,7 +9,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const tau = 2*Math.PI, rad = Math.PI/180;
   const {sin, cos} = Math;
-  let paper, ink, soft, tint, yaw, pitch, scale, weight;
+  let paper, ink, soft, tint, trim, yaw, pitch, scale, weight;
   const pivot = [0,0];
   let lift, jib, joint, tip, wrist;
   const local = (p,a,x,y=0) => [p[0]+x*cos(a)-y*sin(a), p[1]+x*sin(a)+y*cos(a)];
@@ -51,7 +51,7 @@
     line([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],f,lw);
   }
   function pin(x,y,r) {
-    circle(x,y,r);circle(x,y,r*.74,tint);circle(x,y,r*.45);circle(x,y,r*.16);
+    circle(x,y,r);circle(x,y,r*.74,tint,1.8,trim);circle(x,y,r*.45);circle(x,y,r*.2,trim,1,trim);
     line([[x-r-3,y],[x+r+3,y]],null,.85,soft);
     line([[x,y-r-3],[x,y+r+3]],null,.85,soft);
   }
@@ -165,7 +165,7 @@
     line([[15,381],[483,381]],null,.95,soft);
     line([[373,28],[373,478]],null,.95,soft);
     ctx.setLineDash([3,5]);
-    ctx.beginPath();ctx.arc(373,381,307,Math.PI*1.13,Math.PI*1.55);stroke(null,1,soft);
+    ctx.beginPath();ctx.arc(373,381,307,Math.PI*1.13,Math.PI*1.55);stroke(null,1.25,trim);
     ctx.setLineDash([]);
     line([[23,468],[175,468]],null,1,soft);
     line([[235,468],[485,468]],null,1,soft);
@@ -308,7 +308,7 @@
     scale=Math.max(1,Math.min(2.5,width*(devicePixelRatio||1)/520));
     canvas.width=Math.round(520*scale);canvas.height=Math.round(490*scale);
     const styles=getComputedStyle(canvas);
-    [paper,ink,soft,tint]=['--paper','--blue','--sky','--face'].map(n=>styles.getPropertyValue(n).trim());
+    [paper,ink,soft,tint,trim]=['--paper','--blue','--sky','--face','--trace'].map(n=>styles.getPropertyValue(n).trim());
     pose();
   }
   control.addEventListener('click',()=>{

@@ -1,6 +1,12 @@
 const toggle = document.querySelector('.theme-toggle');
+function syncBrowserTint() {
+  const theme = document.querySelector('meta[name="theme-color"]');
+  theme.content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim();
+}
+syncBrowserTint();
 toggle.addEventListener('click', () => {
   const dark = document.documentElement.classList.toggle('dark');
+  syncBrowserTint();
   try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
 });
 
